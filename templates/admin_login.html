@@ -50,20 +50,15 @@
 <body>
 
 <h2>Admin Login</h2>
+<p style="color:#666;font-size:0.9em;">Default: admin / admin123 (change after login)</p>
 
-{% with messages = get_flashed_messages() %}
+{% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}
-    {% for message in messages %}
+    {% for cat, message in messages %}
       <div class="flash-message">{{ message }}</div>
     {% endfor %}
   {% endif %}
 {% endwith %}
-
-{% if session.get('plain_admin_notice') %}
-    <div class="notice">
-        You are using the default admin credentials (plain text). Please change your username and password after login.
-    </div>
-{% endif %}
 
 <form method="POST">
     <label for="username">Username:</label><br>
@@ -74,6 +69,6 @@
 
     <input type="submit" value="Login">
 </form>
-
+<p><a href="{{ url_for('home') }}">← Back to Home</a></p>
 </body>
 </html>

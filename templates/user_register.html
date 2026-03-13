@@ -10,19 +10,20 @@
 </head>
 <body>
 <h2>User Registration</h2>
-{% with messages = get_flashed_messages() %}
+{% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}
-    {% for message in messages %}
-      <p style="color:red;">{{ message }}</p>
+    {% for cat, message in messages %}
+      <p style="color:{% if cat == 'danger' %}red{% else %}green{% endif %};">{{ message }}</p>
     {% endfor %}
   {% endif %}
 {% endwith %}
 <form method="POST">
     Name:<br><input type="text" name="name" required><br>
     Email:<br><input type="email" name="email" required><br>
-    Password:<br><input type="password" name="password" required><br>
+    Password (8+ chars, letters & numbers only):<br>
+    <input type="password" name="password" required minlength="8" pattern="[a-zA-Z0-9]+" title="Letters and numbers only"><br>
     <input type="submit" value="Register">
 </form>
-<p>Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+<p>Already registered? <a href="{{ url_for('login') }}">Login here</a> | <a href="{{ url_for('home') }}">Home</a></p>
 </body>
 </html>
