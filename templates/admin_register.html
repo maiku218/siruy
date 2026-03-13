@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Register</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input, textarea { padding: 5px; width: 250px; margin-bottom: 10px; }
+        input[type=submit] { width: 100px; }
+    </style>
+</head>
+<body>
+<h2>Admin Registration</h2>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <p style="color:red;">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<form method="POST">
+    Username:<br>
+    <input type="text" name="username" required><br>
+    Password:<br>
+    <input type="password" name="password" required><br><br>
+    <input type="submit" value="Register">
+</form>
+<p>Already have an account? <a href="{{ url_for('admin_login') }}">Login here</a></p>
+</body>
+</html>
